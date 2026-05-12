@@ -71,9 +71,11 @@ def init_command(
     if copy_from_global:
         if global_store.source != "global":
             formatter.error(
-                "CONFIG_ERROR",
-                "Cannot use --from-global: active config is not the global config. "
-                "Run from a directory without an existing .kbagent/ workspace.",
+                message=(
+                    "Cannot use --from-global: active config is not the global config. "
+                    "Run from a directory without an existing .kbagent/ workspace."
+                ),
+                error_code=ErrorCode.CONFIG_ERROR,
             )
             raise typer.Exit(code=5)
         config = global_store.load()
